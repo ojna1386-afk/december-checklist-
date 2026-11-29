@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026년 12월 나의 루틴 체크리스트</title>
+  <meta property="og:title" content="2026년 12월 나의 루틴 체크리스트" />
+  <meta property="og:description" content="영어 공부, 독서 기록, 악기 연습까지! 12월 한 달 매일 톡톡 채우는 나만의 실천표" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --card: #ffffff;
+      --ink: #222529;
+      --muted: #626870;
+      --primary: #2d5a7b;
+      --primary-dark: #1f425c;
+      --primary-soft: #e9f1f7;
+      --green: #2e7d57;
+      --green-soft: #e8f5ee;
+      --border: #e1dacb;
+      --shadow: 0 10px 26px rgba(34, 37, 41, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: radial-gradient(circle at top right, #ebe3d3 0%, var(--bg) 52%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 18px 14px 52px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #214661 0%, #366a8f 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: 0.92;
+      word-break: keep-all;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      gap: 14px;
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .day-select {
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    .today-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1.5px solid var(--border);
+      background: #fcfaf5;
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-row.done {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #b8b0a0;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .check-row.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .del-habit-btn {
+      border: none;
+      background: none;
+      color: #a66;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .add-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #fcfaf5;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15.5px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .add-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .grid-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid #e7e0d2;
+      text-align: center;
+      padding: 6px 3px;
+    }
+
+    th {
+      background: #f8f5ee;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    td.habit-name {
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      white-space: nowrap;
+      background: #fcfaf5;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    td.cell-btn {
+      cursor: pointer;
+      user-select: none;
+      min-width: 26px;
+      height: 30px;
+      font-weight: 800;
+    }
+
+    td.cell-btn.checked {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .sun { color: #c84b31; }
+    .sat { color: #2d5a7b; }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .print-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .add-row, .del-habit-btn, .footer-actions, .today-card { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-badge">🎄 2026년 12월 한 달 계획</div>
+      <h1>12월 나의 매일 체크리스트</h1>
+      <p>영어 공부, 독서 기록, 기타·하모니카 연습까지!<br />오늘 한 일을 톡 눌러 동그라미를 채워 보세요.</p>
+      <div class="stats-pill" id="statsPill">
+        <span>✅ 총 실천: 0회</span>
+        <span>🎯 달성률: 0%</span>
+      </div>
+    </header>
+
+    <!-- 오늘 체크하기 -->
+    <section class="card today-card">
+      <div class="card-head">
+        <h2 class="card-title">📅 날짜별 바로 체크하기</h2>
+        <select class="day-select" id="daySelect"></select>
+      </div>
+
+      <div class="today-list" id="todayList"></div>
+
+      <div class="add-row">
+        <input class="add-input" id="newHabitInput" type="text" placeholder="새 목표 추가 (예: 🚶‍♂️ 30분 걷기, ✍️ 블로그 글쓰기)" />
+        <button class="add-btn" id="addHabitBtn" type="button">+ 추가</button>
+      </div>
+    </section>
+
+    <!-- 12월 전체 한눈에 보기 -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">🗓️ 12월 한 달 한눈에 보기 (1일~31일)</h2>
+      </div>
+      <div class="grid-scroll">
+        <table id="monthTable"></table>
+      </div>
+      <div class="footer-actions">
+        <button class="print-btn" type="button" onclick="window.print()">🖨️ 종이로 인쇄하기</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "december_2026_checklist_v1";
+    const DAYS_IN_DEC = 31;
+    // 2026-12-01 is Tuesday (0=Sun, 1=Mon, 2=Tue)
+    const DEC1_DOW = 2;
+    const DOW_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
+
+    const DEFAULT_DATA = {
+      habits: [
+        { id: "h1", name: "🔤 영어 공부" },
+        { id: "h2", name: "📖 독서 기록" },
+        { id: "h3", name: "🎸 기타 연습" },
+        { id: "h4", name: "🎵 하모니카 연습" },
+        { id: "h5", name: "✍️ 하루 10분 일기" }
+      ],
+      checks: {} // key: "habitId_day", value: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.habits)) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        return parsed;
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+    const now = new Date();
+    let selectedDay = (now.getMonth() === 11) ? now.getDate() : 1;
+
+    const daySelect = document.getElementById("daySelect");
+    const todayList = document.getElementById("todayList");
+    const monthTable = document.getElementById("monthTable");
+    const statsPill = document.getElementById("statsPill");
+    const newHabitInput = document.getElementById("newHabitInput");
+
+    function initDaySelect() {
+      daySelect.innerHTML = "";
+      for (let d = 1; d <= DAYS_IN_DEC; d++) {
+        const dow = (DEC1_DOW + d - 1) % 7;
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = `12월 ${d}일 (${DOW_NAMES[dow]})`;
+        if (d === selectedDay) opt.selected = true;
+        daySelect.appendChild(opt);
+      }
+    }
+
+    function toggleCheck(habitId, day) {
+      const key = `${habitId}_${day}`;
+      if (state.checks[key]) {
+        delete state.checks[key];
+      } else {
+        state.checks[key] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderToday() {
+      todayList.innerHTML = "";
+      state.habits.forEach((h) => {
+        const key = `${h.id}_${selectedDay}`;
+        const done = !!state.checks[key];
+
+        const row = document.createElement("div");
+        row.className = `check-row${done ? " done" : ""}`;
+        row.innerHTML = `
+          <div class="check-left">
+            <span class="check-box">${done ? "✓" : ""}</span>
+            <span>${h.name}</span>
+          </div>
+          <button class="del-habit-btn" type="button" title="항목 삭제">삭제</button>
+        `;
+
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".del-habit-btn")) {
+            if (confirm(`'${h.name}' 항목을 목록에서 뺄까요?`)) {
+              state.habits = state.habits.filter((item) => item.id !== h.id);
+              Object.keys(state.checks).forEach((k) => {
+                if (k.startsWith(h.id + "_")) delete state.checks[k];
+              });
+              saveState();
+              renderAll();
+            }
+            return;
+          }
+          toggleCheck(h.id, selectedDay);
+        });
+
+        todayList.appendChild(row);
+      });
+    }
+
+    function renderTable() {
+      let header = "<thead><tr><th class='habit-name'>목표</th>";
+      for (let d = 1; d <= DAYS_IN_DEC; d++) {
+        const dow = (DEC1_DOW + d - 1) % 7;
+        const cls = dow === 0 ? "sun" : (dow === 6 ? "sat" : "");
+        header += `<th class="${cls}">${d}</th>`;
+      }
+      header += "<th>합계</th></tr></thead>";
+
+      let body = "<tbody>";
+      state.habits.forEach((h) => {
+        let count = 0;
+        let rowHtml = `<tr><td class="habit-name">${h.name}</td>`;
+        for (let d = 1; d <= DAYS_IN_DEC; d++) {
+          const checked = !!state.checks[`${h.id}_${d}`];
+          if (checked) count += 1;
+          rowHtml += `<td class="cell-btn${checked ? " checked" : ""}" data-hid="${h.id}" data-day="${d}">${checked ? "●" : ""}</td>`;
+        }
+        rowHtml += `<td style="font-weight:800;">${count}</td></tr>`;
+        body += rowHtml;
+      });
+      body += "</tbody>";
+
+      monthTable.innerHTML = header + body;
+    }
+
+    function renderStats() {
+      const totalPossible = state.habits.length * DAYS_IN_DEC;
+      const doneCount = Object.keys(state.checks).length;
+      const pct = totalPossible > 0 ? Math.round((doneCount / totalPossible) * 100) : 0;
+      statsPill.innerHTML = `<span>✅ 총 실천: ${doneCount}회</span><span>🎯 12월 달성률: ${pct}%</span>`;
+    }
+
+    function renderAll() {
+      renderToday();
+      renderTable();
+      renderStats();
+    }
+
+    daySelect.addEventListener("change", (e) => {
+      selectedDay = Number(e.target.value);
+      renderToday();
+    });
+
+    monthTable.addEventListener("click", (e) => {
+      const cell = e.target.closest(".cell-btn");
+      if (!cell) return;
+      toggleCheck(cell.dataset.hid, Number(cell.dataset.day));
+    });
+
+    function addHabit() {
+      const name = newHabitInput.value.trim();
+      if (!name) return;
+      const id = "h" + Date.now();
+      state.habits.push({ id, name });
+      newHabitInput.value = "";
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById("addHabitBtn").addEventListener("click", addHabit);
+    newHabitInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addHabit();
+    });
+
+    initDaySelect();
+    renderAll();
+  </script>
+</body>
+</html>
